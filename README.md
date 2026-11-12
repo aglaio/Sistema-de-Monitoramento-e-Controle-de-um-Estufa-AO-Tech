@@ -1,21 +1,41 @@
 # Sistema de Monitoramento e Controle de uma Estufa: IFCE-Sobral
 Projeto de um sistema embarcado para monitoramento e controle dos parâmetros de uma estufa (temperatura, umidade e luminosidade).
 
-
-
-
 ## Descrição do Projeto
 
-Este projeto tem como objetivo desenvolver um sistema embarcado que monitora e controla os parâmetros ambientais de uma estufa, mantendo a temperatura e a umidade dentro dos valores configurados pelo usuário. O sistema aciona atuadores como umidificador, desumidificador, ventilador e buzzer para garantir as condições ideais para o crescimento das plantas.
+O projeto apresentado consiste no desenvolvido de um sistema embarcado para monitoramento e controle dos parâmetros de um estufa.
+
+São realizadas as seguintes medições:
+- temperatura;
+- umidade;
+- e luminosidade.
+
+O sistema é executado e utilizando os recursos disponíveis na placa de desenvolvimento **Frazininho WiFi LAB01** que faz uso do microcontrolador **ESP32-S2**.
 
 
-Descrição do Projeto
-Este projeto tem como objetivo desenvolver um sistema embarcado que monitora e controla os parâmetros ambientais de uma estufa, mantendo a temperatura e a umidade dentro dos valores configurados pelo usuário. O sistema aciona atuadores como umidificador, desumidificador, ventilador e buzzer para garantir as condições ideais para o crescimento das plantas.
 
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+
+e possue sensores
+
+
+sesor de temperatura;
+sensor Para isso, são 
 
 Objetivo desenvolver e o sistema embarcado para monitoramento e controle de menstruação utilizando a placa franzir uma fratura do mundo esse projeto final conselheiros com suas atividades ao longo do curso abordam as sensores contribuindo esportivas edição de informações entre a média armazenamento de gás integração com comunicação serial .
 
-O projeto consiste em criar um sistema embarcado para monitorar e controlar os parâmetros sistema de Defensores para medir a temperatura e imunidade dominosidade levando exibindo os valores em uma estrela alérgicos usuário poderá ajustar os sete pontos e temperatura por meio de um número imperativo do chuveiro Além disso era possível registrar os dados monitorados no arquivo em uma hora que a escritores e acessados posterior comunicação serial .
+
+Os dados monitorados são exibidos em um disply OLED.
+
+
+unidade dominosidade levando exibindo os valores em uma estrela alérgicos usuário poderá ajustar os sete pontos e temperatura por meio de um número imperativo do chuveiro Além disso era possível registrar os dados monitorados no arquivo em uma hora que a escritores e acessados posterior comunicação serial .
+
+
+Este projeto tem como objetivo desenvolver um sistema embarcado que monitora e controla os parâmetros ambientais de uma estufa, mantendo a temperatura e a umidade dentro dos valores configurados pelo usuário. O sistema aciona atuadores como umidificador, desumidificador, ventilador e buzzer para garantir as condições ideais para o crescimento das plantas.
+
+
+
+
 
 
 
