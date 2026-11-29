@@ -1,4 +1,4 @@
-# 🌱 EmSysGreenhouse — Sistema Embarcado de Monitoramento e Controle de Estufa: AO Tech
+# 🌱 EmbSysGreenhouse — Sistema Embarcado de Monitoramento e Controle de Estufa: AO Tech
 
 ![Platform](https://img.shields.io/badge/Hardware-Franzininho%20WiFi%20LAB01%20(ESP32--S2)-blue)
 ![Framework](https://img.shields.io/badge/Framework-ESP--IDF%20v5.x-red)
