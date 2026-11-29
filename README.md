@@ -18,11 +18,11 @@ São realizadas as seguintes medições:
 - temperatura ambiente;
 - umidade.
 
-O sistema é executado e utilizando os recursos disponíveis na placa de desenvolvimento **Frazininho WiFi LAB01** que faz uso do microcontrolador **ESP32-S2**.
+O sistema é executado utilizando os recursos disponíveis na placa de desenvolvimento **Frazininho WiFi LAB01** que faz uso do microcontrolador **ESP32-S2**.
 
 ## Informações Gerais
 
-Sistema embarcado desenvolvido em **C (ESP-IDF / FreeRTOS)** para a placa **Franzininho WiFi LAB01 (ESP32-S2)**, projetado para realizar o monitoramento de multiparâmetros, o ajuste interativo de *setpoints* via interface OLED I2C, o controle proporcional de atuadores por PWM e o registro persistente de logs em memória Flash utilizando o sistema de arquivos **LittleFS**, com exportação via comunicação serial (UART/USB).
+Sistema embarcado desenvolvido em **C (ESP-IDF / FreeRTOS)** para a placa de desenvolvimento **Franzininho WiFi LAB01 (ESP32-S2)**, projetado para realizar o monitoramento de multiparâmetros, o ajuste interativo de *setpoints* via interface OLED I2C, o controle proporcional de atuadores por PWM e o registro persistente de logs em memória Flash utilizando o sistema de arquivos **LittleFS**, com exportação via comunicação serial (UART/USB).
 
 ---
 
@@ -40,23 +40,23 @@ Sistema embarcado desenvolvido em **C (ESP-IDF / FreeRTOS)** para a placa **Fran
 
 ## 🚀 Funcionalidades Principais
 
-* **Monitoramento Ambiental e de Hardware em Tempo Real:**
-  * **Temperatura Ambiente e Umidade Relativa:** Leitura digital via sensor **DHT11** (`GPIO15`).
-  * **Luminosidade:** Leitura analógica via fotoresistor **LDR** conectado ao periférico **ADC1 Oneshot** (`GPIO01` / `ADC1_CH0`, resolução de 13 bits convertida para `0–100%`).
-  * **Temperatura Interna do Microcontrolador:** Monitoramento térmico direto do silício do **ESP32-S2** via driver interno `temperature_sensor` (`10°C a 50°C`).
+* **Monitoramento Ambiental e de Hardware:**
+  * **Temperatura Ambiente e Umidade Relativa:** leitura digital via sensor **DHT11** (`GPIO15`).
+  * **Luminosidade:** leitura analógica via fotoresistor **LDR** conectado ao periférico **ADC1 Oneshot** (`GPIO01` / `ADC1_CH0`, resolução de 13 bits convertida para `0–100%`).
+  * **Temperatura Interna do Microcontrolador:** monitoramento térmico direto do chip **ESP32-S2** via driver interno `temperature_sensor` (`10°C a 50°C`).
 * **Interface Homem-Máquina (IHM) Interativa:**
-  * Display **OLED SSD1306 (128×64 pixels)** via barramento **I2C** (`SDA: GPIO08`, `SCL: GPIO09`).
-  * Navegação fluida por máquina de estados utilizando 6 botões físicos (`BTN1` a `BTN6`), com retorno imediato (`ESC`) tratado via **Interrupção Externa (ISR)** e fila **FreeRTOS (`QueueHandle_t`)**.
+  * display **OLED SSD1306 (128×64 pixels)** via barramento **I2C** (`SDA: GPIO08`, `SCL: GPIO09`).
+  * navegação fluida por máquina de estados utilizando 6 botões físicos (`BTN1` a `BTN6`), com retorno imediato (`ESC`) pelo botão `BTN5` tratado via **Interrupção Externa (ISR)** e fila **FreeRTOS (`QueueHandle_t`)**.
 * **Controle de Setpoints e Atuação Proporcional via PWM (LEDC):**
-  * Ajuste interativo dos pontos de ajuste (*setpoints*) de **Luminosidade (`0–100%`)**, **Temperatura (`0–40°C`)** e **Umidade (`0–100%`)**.
-  * Modulação por largura de pulso (**LEDC 10-bit @ 4 kHz**) acionando proporcionalmente os canais do LED RGB on-board:
-    * `LEDB` (Azul — `GPIO12`): Proporcional ao *setpoint* de **Luminosidade**.
-    * `LEDR` (Vermelho — `GPIO14`): Proporcional ao *setpoint* de **Temperatura**.
-    * `LEDG` (Verde — `GPIO13`): Proporcional ao *setpoint* de **Umidade**.
+  * ajuste interativo dos pontos de ajuste (*setpoints*) de **Luminosidade (`0–100%`)**, **Temperatura (`0–40°C`)** e **Umidade (`0–100%`)**.
+  * modulação por largura de pulso (**LEDC 10-bit @ 4 kHz**) acionando proporcionalmente os canais do LED RGB on-board:
+    * `LEDB` (Azul — `GPIO12`): proporcional ao *setpoint* de **Luminosidade**.
+    * `LEDR` (Vermelho — `GPIO14`): proporcional ao *setpoint* de **Temperatura**.
+    * `LEDG` (Verde — `GPIO13`): proporcional ao *setpoint* de **Umidade**.
 * **Datalogger Persistente (LittleFS) e Telemetria Serial:**
-  * Armazenamento não-volátil das leituras no arquivo `/littlefs/medVariaveis.txt` sob demanda do usuário.
-  * **Gerenciamento Circular / Proteção de Capacidade:** Limite máximo configurado em **2,56 KB (2.560 bytes)**; ao atingir o teto, os registros antigos são automaticamente removidos (`unlink`) antes da gravação de novos dados.
-  * Feedback sonoro via **Buzzer PWM (`GPIO17`)** a cada gravação bem-sucedida e transmissão automática de todo o conteúdo do arquivo para o terminal serial.
+  * armazenamento não-volátil das leituras no arquivo `/littlefs/medVariaveis.txt` sob demanda do usuário.
+  * **Gerenciamento Circular / Proteção de Capacidade:** limite máximo configurado em **2,56 KB (2.560 bytes)**; ao atingir o teto, os registros antigos são automaticamente removidos (`unlink`) antes da gravação de novos dados.
+  * feedback sonoro via **Buzzer PWM (`GPIO17`)** a cada gravação bem-sucedida e transmissão automática de todo o conteúdo do arquivo para o terminal serial.
 
 ---
 
@@ -66,23 +66,23 @@ O projeto foi mapeado para os periféricos integrados da placa **Franzininho WiF
 
 | Periférico / Componente | Pino ESP32-S2 | Interface / Driver ESP-IDF | Função no Sistema |
 | :--- | :---: | :--- | :--- |
-| **Display OLED SSD1306 (SDA)** | `GPIO08` | I2C Master | Linha de dados da interface gráfica |
-| **Display OLED SSD1306 (SCL)** | `GPIO09` | I2C Master | Linha de clock da interface gráfica |
-| **Sensor LDR** | `GPIO01` | `ADC1_CH0` (Oneshot 13-bit) | Medição da intensidade luminosa (`0–100%`) |
-| **Sensor DHT11** | `GPIO15` | GPIO / Protocolo 1-Wire | Medição de Temperatura Ambiente e Umidade |
-| **Sensor Térmico Interno** | Interno | `driver/temperature_sensor` | Monitoramento da temperatura do chip ESP32-S2 |
-| **LED RGB — Azul (`LEDB`)** | `GPIO12` | `LEDC_CHANNEL_0` (PWM 10-bit) | Atuador proporcional ao *setpoint* de Luminosidade |
-| **LED RGB — Verde (`LEDG`)** | `GPIO13` | `LEDC_CHANNEL_1` (PWM 10-bit) | Atuador proporcional ao *setpoint* de Umidade |
-| **LED RGB — Vermelho (`LEDR`)** | `GPIO14` | `LEDC_CHANNEL_2` (PWM 10-bit) | Atuador proporcional ao *setpoint* de Temperatura |
-| **Buzzer Passivo (`BZR`)** | `GPIO17` | `LEDC_CHANNEL_3` (PWM 4 kHz) | Sinalização sonora de gravação no LittleFS |
-| **LED Indicador Laranja (`LED1`)** | `GPIO21` | GPIO Output | Indica navegação ativa no Menu Principal |
-| **LED Indicador Verde (`LED2`)** | `GPIO33` | GPIO Output | Indica sistema em Tela Inicial / Standby |
-| **Botão `BTN1` (Cima)** | `GPIO07` | GPIO Input (Pull-up / Polling) | Move o cursor para cima no menu |
-| **Botão `BTN2` (Decremento)** | `GPIO06` | GPIO Input (Pull-up / Polling) | Reduz o valor do *setpoint* selecionado |
-| **Botão `BTN3` (Incremento)** | `GPIO05` | GPIO Input (Pull-up / Polling) | Aumenta o valor do *setpoint* selecionado |
-| **Botão `BTN4` (Baixo)** | `GPIO04` | GPIO Input (Pull-up / Polling) | Move o cursor para baixo no menu |
-| **Botão `BTN5` (ESC / Voltar)** | `GPIO03` | GPIO Input + **ISR (`NEGEDGE`)** | Retorna ao nível anterior da máquina de estados |
-| **Botão `BTN6` (ENTER / Gravar)** | `GPIO02` | GPIO Input (Pull-up / Polling) | Confirma seleção ou aciona gravação no LittleFS |
+| **Display OLED SSD1306 (SDA)** | `GPIO08` | I2C Master | linha de dados da interface gráfica |
+| **Display OLED SSD1306 (SCL)** | `GPIO09` | I2C Master | linha de clock da interface gráfica |
+| **Sensor LDR** | `GPIO01` | `ADC1_CH0` (Oneshot 13-bit) | medição da intensidade luminosa (`0–100%`) |
+| **Sensor DHT11** | `GPIO15` | GPIO / Protocolo 1-Wire | medição de Temperatura Ambiente e Umidade |
+| **Sensor Térmico Interno** | Interno | `driver/temperature_sensor` | monitoramento da temperatura do chip ESP32-S2 |
+| **LED RGB — Azul (`LEDB`)** | `GPIO12` | `LEDC_CHANNEL_0` (PWM 10-bit) | atuador proporcional ao *setpoint* de Luminosidade |
+| **LED RGB — Verde (`LEDG`)** | `GPIO13` | `LEDC_CHANNEL_1` (PWM 10-bit) | atuador proporcional ao *setpoint* de Umidade |
+| **LED RGB — Vermelho (`LEDR`)** | `GPIO14` | `LEDC_CHANNEL_2` (PWM 10-bit) | atuador proporcional ao *setpoint* de Temperatura |
+| **Buzzer Passivo (`BZR`)** | `GPIO17` | `LEDC_CHANNEL_3` (PWM 4 kHz) | sinalização sonora de gravação no LittleFS |
+| **LED Indicador Laranja (`LED1`)** | `GPIO21` | GPIO Output | indica navegação ativa no Menu Principal |
+| **LED Indicador Verde (`LED2`)** | `GPIO33` | GPIO Output | indica sistema em Tela Inicial / Standby |
+| **Botão `BTN1` (Cima)** | `GPIO07` | GPIO Input (Pull-up / Polling) | move o cursor para cima no menu |
+| **Botão `BTN2` (Decremento)** | `GPIO06` | GPIO Input (Pull-up / Polling) | reduz o valor do *setpoint* selecionado |
+| **Botão `BTN3` (Incremento)** | `GPIO05` | GPIO Input (Pull-up / Polling) | aumenta o valor do *setpoint* selecionado |
+| **Botão `BTN4` (Baixo)** | `GPIO04` | GPIO Input (Pull-up / Polling) | move o cursor para baixo no menu |
+| **Botão `BTN5` (ESC / Voltar)** | `GPIO03` | GPIO Input + **ISR (`NEGEDGE`)** | retorna ao nível anterior da máquina de estados |
+| **Botão `BTN6` (ENTER / Gravar)** | `GPIO02` | GPIO Input (Pull-up / Polling) | confirma seleção ou aciona gravação no LittleFS |
 
 ---
 
@@ -175,7 +175,7 @@ flowchart TD
 
 ## 📁 Estrutura Modular do Projeto
 
-O código-fonte foi arquitetado seguindo o padrão de componentes independentes do **ESP-IDF**, promovendo baixo acoplamento e alta coesão:
+O código-fonte foi arquitetado seguindo o padrão de componentes independentes do **ESP-IDF**:
 
 ```text
 Projeto_EmSysGreenhouse/
@@ -226,10 +226,10 @@ Projeto_EmSysGreenhouse/
    ```
 
 2. **Ajuste os caminhos de componentes externos (se necessário):**
-   Abra o arquivo `CMakeLists.txt` na raiz e verifique se `EXTRA_COMPONENT_DIRS` aponta para os diretórios onde `ssd1306` e `dht` estão instalados na sua máquina.
+   abra o arquivo `CMakeLists.txt` na raiz e verifique se `EXTRA_COMPONENT_DIRS` aponta para os diretórios onde `ssd1306` e `dht` estão instalados na sua máquina.
 
 3. **Configure o alvo para ESP32-S2:**
-   No terminal do ESP-IDF no VS Code, execute:
+   no terminal do ESP-IDF no VS Code, execute:
    ```bash
    idf.py set-target esp32s2
    ```
@@ -249,20 +249,20 @@ Projeto_EmSysGreenhouse/
 
 ## 🎮 Guia de Uso e Operação
 
-1. **Tela Inicial (`sistON = 0`):** Exibe a identificação do sistema (*AO Tech — Sistema de Controle e Monitoramento de uma Estufa*). Pressione **`BTN6` (ENTER)** para acessar o menu.
+1. **Tela Inicial (`sistON = 0`):** exibe a identificação do sistema (*AO Tech — Sistema de Controle e Monitoramento de uma Estufa*). Pressione **`BTN6` (ENTER)** para acessar o menu.
 2. **Menu Principal (`sistON = 1`):**
-   * Use **`BTN1` (Cima)** e **`BTN4` (Baixo)** para navegar entre as 4 opções:
+   * use **`BTN1` (Cima)** e **`BTN4` (Baixo)** para navegar entre as 4 opções:
      1. `Monitor Geral`
      2. `Ajuste Ilumi.`
      3. `Ajuste Temp.`
      4. `Ajuste Umid.`
-   * Pressione **`BTN6` (ENTER)** para entrar na tela selecionada ou **`BTN5` (ESC)** para voltar à tela inicial.
+   * pressione **`BTN6` (ENTER)** para entrar na tela selecionada ou **`BTN5` (ESC)** para voltar à tela inicial.
 3. **Monitoramento Geral (`sistON = 2`, Opção 0):**
-   * Atualiza automaticamente a cada **1 segundo** os valores de Luminosidade (`%`), Temperatura Interna do MCU (`°C`), Temperatura Ambiente (`°C`) e Umidade Ambiente (`%`).
-   * **Salvar Log (`BTN6`):** Pressionando **`BTN6`**, o sistema entra na tela de armazenamento (`sistON = 3`), salva a amostra atual em `/littlefs/medVariaveis.txt`, emite um **bipe de 150 ms no buzzer** e transmite todo o histórico salvo para o **Console Serial**. Pressione **`BTN5` (ESC)** para retornar ao monitoramento.
+   * atualiza automaticamente a cada **1 segundo** os valores de Luminosidade (`%`), Temperatura Interna do MCU (`°C`), Temperatura Ambiente (`°C`) e Umidade Ambiente (`%`).
+   * **salvar Log (`BTN6`):** pressionando **`BTN6`**, o sistema entra na tela de armazenamento (`sistON = 3`), salva a amostra atual em `/littlefs/medVariaveis.txt`, emite um **bipe de 300 ms no buzzer** e transmite todo o histórico salvo para o **Console Serial**. Pressione **`BTN5` (ESC)** para retornar ao monitoramento.
 4. **Ajuste de Setpoints e Controle PWM (`sistON = 2`, Opções 1 a 3):**
-   * Use **`BTN2` (-)** e **`BTN3` (+)** para decrementar ou incrementar o *setpoint* desejado.
-   * O brilho do LED RGB (`LEDB`, `LEDR`, `LEDG`) varia proporcionalmente em tempo real conforme o ajuste aplicado.
+   * use **`BTN2` (-)** e **`BTN3` (+)** para decrementar ou incrementar o *setpoint* desejado.
+   * o brilho do LED RGB (`LEDB`, `LEDR`, `LEDG`) varia proporcionalmente em tempo real conforme o ajuste aplicado.
 
 ---
 
@@ -270,18 +270,18 @@ Projeto_EmSysGreenhouse/
 
 ### 1. Conceitos de Programação Embarcada no ESP32-S2 (ESP-IDF / FreeRTOS)
 O firmware foi construído sobre a arquitetura orientada a eventos e tarefas do **FreeRTOS** integrado ao **ESP-IDF (Espressif IoT Development Framework)**:
-* **Temporização Não-Bloqueante (`xTaskGetTickCount`):** Na tela de monitoramento (`menuMoni`), evitou-se o uso de `vTaskDelay(1000)` bloqueante. Em vez disso, utiliza-se comparação de *ticks* do sistema (`(xTaskGetTickCount() - ultimo_tempo_moni) >= pdMS_TO_TICKS(1000)`), garantindo que a leitura dos botões permaneça responsiva em ciclos de `20 ms` enquanto os sensores são amostrados a `1 Hz`.
-* **Tratamento de Interrupção Externa (ISR) com Fila (`QueueHandle_t`):** O botão `BTN5` (ESC) foi configurado com detecção de borda de descida (`GPIO_INTR_NEGEDGE`). Sua rotina de serviço (`gpio_isr_handler`) reside na memória **IRAM** (`IRAM_ATTR`) para execução determinística de baixíssima latência, enviando apenas o número do pino via `xQueueSendFromISR()` para ser processado com *debounce* seguro no contexto da tarefa principal.
+* **Temporização Não-Bloqueante (`xTaskGetTickCount`):** na tela de monitoramento (`menuMoni`), evitou-se o uso de `vTaskDelay(1000)` bloqueante. Em vez disso, utiliza-se comparação de *ticks* do sistema (`(xTaskGetTickCount() - ultimo_tempo_moni) >= pdMS_TO_TICKS(1000)`), garantindo que a leitura dos botões permaneça responsiva em ciclos de `20 ms` enquanto os sensores são amostrados a `1 Hz`.
+* **Tratamento de Interrupção Externa (ISR) com Fila (`QueueHandle_t`):** o botão `BTN5` (ESC) foi configurado com detecção de borda de descida (`GPIO_INTR_NEGEDGE`). Sua rotina de serviço (`gpio_isr_handler`) reside na memória **IRAM** (`IRAM_ATTR`) para execução determinística de baixíssima latência, enviando apenas o número do pino via `xQueueSendFromISR()` para ser processado com *debounce* seguro no contexto da tarefa principal.
 
 ### 2. Justificativas das Escolhas Técnicas
-* **LittleFS em vez de SPIFFS:** O **LittleFS** foi escolhido por oferecer resistência a falhas de energia (*power-loss resilience*), nivelamento dinâmico de desgaste (*wear leveling*) na memória Flash SPI e operações de metadados (`stat`, `unlink`) significativamente mais rápidas que o SPIFFS. O teto rígido de **2,56 KB (2.560 bytes)** com descarte automático garante previsibilidade de uso da Flash e leitura instantânea via serial.
-* **Periférico LEDC (Hardware PWM) para LED RGB e Buzzer:** Em vez de gerar sinais PWM por software (que consumiriam ciclos de CPU e sofreriam *jitter* com interrupções do FreeRTOS), utilizou-se o controlador **LEDC** dedicado do ESP32-S2 com resolução de **10 bits (0–1023)** a **4 kHz**. Essa escolha permite controlar simultaneamente a intensidade luminosa dos três canais RGB sem flicker e excitar o buzzer passivo (`GPIO17`) com onda quadrada de 50% de *duty cycle*.
-* **ADC Oneshot com Atenuação de 12 dB (`ADC_ATTEN_DB_12`):** Como o divisor resistivo com o LDR na placa Franzininho WiFi LAB01 excursiona até próximo da tensão de alimentação (`3,3 V`), a atenuação de `12 dB` evita saturação na leitura de 13 bits (`0–8191`), permitindo conversão linear precisa para `0–100%`.
+* **LittleFS em vez de SPIFFS:** o **LittleFS** foi escolhido por oferecer resistência a falhas de energia (*power-loss resilience*), nivelamento dinâmico de desgaste (*wear leveling*) na memória Flash SPI e operações de metadados (`stat`, `unlink`) significativamente mais rápidas que o SPIFFS. O teto rígido de **2,56 KB (2.560 bytes)** com descarte automático garante previsibilidade de uso da Flash e leitura instantânea via serial.
+* **Periférico LEDC (Hardware PWM) para LED RGB e Buzzer:** em vez de gerar sinais PWM por software (que consumiriam ciclos de CPU e sofreriam *jitter* com interrupções do FreeRTOS), utilizou-se o controlador **LEDC** dedicado do ESP32-S2 com resolução de **10 bits (0–1023)** a **4 kHz**. Essa escolha permite controlar simultaneamente a intensidade luminosa dos três canais RGB sem flicker e excitar o buzzer passivo (`GPIO17`) com onda quadrada de 50% de *duty cycle*.
+* **ADC Oneshot com Atenuação de 12 dB (`ADC_ATTEN_DB_12`):** como o divisor resistivo com o LDR na placa Franzininho WiFi LAB01 excursiona até próximo da tensão de alimentação (`3,3 V`), a atenuação de `12 dB` evita saturação na leitura de 13 bits (`0–8191`), permitindo conversão linear precisa para `0–100%`.
 
 ### 3. Modularidade e Boas Práticas de Engenharia de Software
 A divisão do sistema em quatro componentes independentes (`configMCU`, `configDisplayOLED`, `sensoresEstufa` e `operLittleFS`) isola completamente as dependências de hardware:
-* A troca do sensor DHT11 por um BME280/SHT31 exige alterações **apenas** em `sensoresEstufa.c`, mantendo intactos o `main.c`, a interface OLED e o sistema de arquivos.
-* O encapsulamento dos *handles* de periféricos (`adc_oneshot_unit_handle_t`, `temperature_sensor_handle_t`) como variáveis `static` dentro de seus respectivos módulos previne corrupção de estado por acessos externos indevidos.
+* a troca do sensor DHT11 por um BME280/SHT31 exige alterações **apenas** em `sensoresEstufa.c`, mantendo intactos o `main.c`, a interface OLED e o sistema de arquivos.
+* o encapsulamento dos *handles* de periféricos (`adc_oneshot_unit_handle_t`, `temperature_sensor_handle_t`) como variáveis `static` dentro de seus respectivos módulos previne corrupção de estado por acessos externos indevidos.
 
 ## Vídeo de Demonstração
 Assista à demonstração do projeto em execução:  
