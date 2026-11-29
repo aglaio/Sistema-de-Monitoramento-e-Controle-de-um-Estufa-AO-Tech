@@ -89,41 +89,9 @@ O projeto foi mapeado para os periféricos integrados da placa **Franzininho WiF
 ## 🧩 Diagrama de Blocos do Sistema
 
 ```mermaid
-flowchart LR
-    subgraph SENSORES ["Camada de Aquisição (Sensores)"]
-        LDR["Sensor LDR\n(GPIO01 / ADC1_CH0)"]
-        DHT["Sensor DHT11\n(GPIO15 / Digital)"]
-        TINT["Sensor Térmico Interno\n(Silício ESP32-S2)"]
-    end
+![image_URL](https://github.com/aglaio/Sistema-de-Monitoramento-e-Controle-de-um-Estufa-AO-Tech/blob/main/Diagrama%20de%20Blocos.jpeg?raw=true)
 
-    subgraph IHM_IN ["Entrada do Usuário"]
-        BTNS["Botões Polling\nBTN1, BTN2, BTN3, BTN4, BTN6"]
-        BTN5["Botão ESC (BTN5 - GPIO03)\nInterrupção Externa + Fila FreeRTOS"]
-    end
 
-    subgraph MCU ["Microcontrolador ESP32-S2 (Franzininho WiFi LAB01)"]
-        CORE["Núcleo de Controle & Máquina de Estados\n(main.c / FreeRTOS)"]
-        FLASH["Memória Flash SPI\nPartição LittleFS (/littlefs/medVariaveis.txt)"]
-    end
-
-    subgraph SAIDAS ["Camada de Atuação e Saída"]
-        OLED["Display OLED SSD1306\n(128x64 via I2C: GPIO08/09)"]
-        PWM_LED["LED RGB (LEDC PWM 10-bit)\nLEDB (Lum) | LEDG (Umid) | LEDR (Temp)"]
-        BZR["Buzzer Passivo\n(GPIO17 / LEDC PWM 4 kHz)"]
-        UART["Console Serial (UART/USB)\nLogs & Exportação TXT"]
-    end
-
-    LDR --> CORE
-    DHT --> CORE
-    TINT --> CORE
-    BTNS --> CORE
-    BTN5 -.->|ISR IRAM| CORE
-
-    CORE <-->|Leitura / Escrita 2.56 KB| FLASH
-    CORE -->|I2C| OLED
-    CORE -->|Duty Cycle 0-1023| PWM_LED
-    CORE -->|Pulso 150 ms| BZR
-    CORE -->|printf / ESP_LOG| UART
 ```
 
 ---
