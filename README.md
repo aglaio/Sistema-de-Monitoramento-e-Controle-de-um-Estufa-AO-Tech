@@ -30,7 +30,6 @@ Sistema embarcado desenvolvido em **C (ESP-IDF / FreeRTOS)** para a placa de des
 - [Funcionalidades Principais](#-funcionalidades-principais)
 - [Arquitetura de Hardware e Pinagem](#-arquitetura-de-hardware-e-pinagem)
 - [Diagrama de Blocos do Sistema](#-diagrama-de-blocos-do-sistema)
-- [Fluxograma de Operação](#-fluxograma-de-operação)
 - [Estrutura Modular do Projeto](#-estrutura-modular-do-projeto)
 - [Instalação e Configuração](#-instalação-e-configuração)
 - [Guia de Uso e Operação](#-guia-de-uso-e-operação)
@@ -88,56 +87,7 @@ O projeto foi mapeado para os periféricos integrados da placa **Franzininho WiF
 
 ## 🧩 Diagrama de Blocos do Sistema
 
-```mermaid
 ![image_URL](https://github.com/aglaio/Sistema-de-Monitoramento-e-Controle-de-um-Estufa-AO-Tech/blob/main/Diagrama%20de%20Blocos.jpeg?raw=true)
-
-
-```
-
----
-
-## 🔄 Fluxograma de Operação
-
-```mermaid
-flowchart TD
-    START([Início: app_main]) --> INIT["Inicialização Modular:\n1. configMCU (GPIOs, PWM LEDC, ISR BTN5)\n2. atualizarPWM_LEDs (Sincroniza LED RGB)\n3. initSensoresEstufa (ADC1, Temp. Interna)\n4. configDiplayOLED (I2C + SSD1306)\n5. initLittleFS (Monta Flash /littlefs)"]
-    INIT --> ST0["Estado sistON = 0\nExibe Tela Inicial (menuInit)"]
-
-    ST0 --> LOOP{"Loop Principal\nFreeRTOS (20 ms)"}
-
-    LOOP --> CHK_ISR{"Evento na fila_BTN5?\n(Pressionou ESC)"}
-    CHK_ISR -- Sim --> DEC_ST{"Qual estado atual?"}
-    DEC_ST -- "sistON == 3 (Armaz.)" --> GO_MONI["sistON = 2\nRetorna para menuMoni()"]
-    DEC_ST -- "sistON == 2 (Ação/Moni)" --> GO_SEL["sistON = 1\nRetorna para menuSelet()"]
-    DEC_ST -- "sistON == 1 (Menu)" --> GO_INI["sistON = 0\nRetorna para menuInit()"]
-    GO_MONI --> LOOP
-    GO_SEL --> LOOP
-    GO_INI --> LOOP
-
-    CHK_ISR -- Não --> CHK_ST{"Verificar Estado sistON"}
-
-    CHK_ST -- "sistON == 0\n(Tela Inicial)" --> B6_0{"BTN6 (ENTER)\npressionado?"}
-    B6_0 -- Sim --> GO_SEL
-    B6_0 -- Não --> LOOP
-
-    CHK_ST -- "sistON == 1\n(Menu Principal)" --> NAV{"BTN1 (Cima) ou\nBTN4 (Baixo)?"}
-    NAV -- Sim --> UPD_CUR["Atualiza item_selecionado (0..3)\nRedesenha menuSelet()"] --> LOOP
-    NAV -- Não --> B6_1{"BTN6 (ENTER)\npressionado?"}
-    B6_1 -- Sim --> EXEC["sistON = 2\nexecutar_acao(item_selecionado)"] --> LOOP
-    B6_1 -- Não --> LOOP
-
-    CHK_ST -- "sistON == 2\n(Monitor ou Ajuste)" --> CHK_OP{"item_selecionado == 0?\n(Monitor Geral)"}
-
-    CHK_OP -- Sim --> TMR{"Passaram 1000 ms?"}
-    TMR -- Sim --> READ_S["menuMoni():\nLê LDR, Temp. Int. e DHT11\nAtualiza Display OLED"] --> B6_MONI
-    TMR -- Não --> B6_MONI{"BTN6 (GRAVAR)\npressionado?"}
-    B6_MONI -- Sim --> SAVE["sistON = 3 -> menuArmazDados()\nVerifica tamanho <= 2.56 KB\nGrava medVariaveis.txt + Toca Buzzer\nEnvia arquivo para Console Serial"] --> LOOP
-    B6_MONI -- Não --> LOOP
-
-    CHK_OP -- Não\n(Telas de Ajuste 1..3) --> ADJ{"BTN2 (-) ou\nBTN3 (+)?"}
-    ADJ -- Sim --> UPD_SP["ajustarSetpoint():\nAltera varLumi / varTemp / varUmid\nAtualiza PWM (LEDB/LEDR/LEDG)\nAtualiza tela de ajuste"] --> LOOP
-    ADJ -- Não --> LOOP
-```
 
 ---
 
